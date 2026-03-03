@@ -1,0 +1,39 @@
+{
+  "name": "PHP Web-Stack (Apache + MariaDB + phpMyAdmin)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/var/www/html",
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "xdebug.php-debug",
+        "zobo.php-intellisense",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-mysql",
+        "formulahendry.auto-rename-tag",
+        "ecmel.vscode-html-css"
+      ],
+      "settings": {
+        "php.validate.executablePath": "/usr/local/bin/php",
+        "intelephense.environment.phpVersion": "8.3"
+      }
+    }
+  },
+
+  "forwardPorts": [80, 3306, 8080],
+  "portsAttributes": {
+    "80":   { "label": "Apache Web Server", "onAutoForward": "notify" },
+    "3306": { "label": "MariaDB",           "onAutoForward": "silent" },
+    "8080": { "label": "phpMyAdmin",        "onAutoForward": "notify" }
+  },
+
+  "postCreateCommand": "echo '<?php phpinfo();' > /var/www/html/info.php && echo 'Dev Container ready!'",
+
+  "remoteUser": "www-data"
+}

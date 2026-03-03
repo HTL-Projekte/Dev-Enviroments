@@ -1,0 +1,41 @@
+{
+  "name": "C# / .NET + MSSQL Server",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/dotnet:2": {
+      "version": "9.0"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.vscode-dotnet-runtime",
+        "kreativ-software.csharpextensions",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-mssql",
+        "fernandoescolar.vscode-solution-explorer"
+      ],
+      "settings": {
+        "dotnet.defaultSolution": "disable"
+      }
+    }
+  },
+
+  "forwardPorts": [5000, 5001, 1433],
+  "portsAttributes": {
+    "5000": { "label": ".NET HTTP",  "onAutoForward": "notify" },
+    "5001": { "label": ".NET HTTPS", "onAutoForward": "notify" },
+    "1433": { "label": "MSSQL",      "onAutoForward": "silent" }
+  },
+
+  "postCreateCommand": "dotnet --info && echo 'Dev Container ready!'",
+
+  "remoteUser": "vscode"
+}
